@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 0 0% 99%;
+  --surface: 0 0% 100%;
+  --raised: 240 5% 96.5%;
+  --border: 240 6% 90%;
+  --fg: 240 10% 8%;
+  --muted: 240 4% 38%;
+  --subtle: 240 4% 56%;
+  --accent: 243 75% 56%;
+  --accent-fg: 0 0% 100%;
+  --ok: 152 60% 32%;
+  --warn: 35 90% 38%;
+  --bad: 0 70% 46%;
+  color-scheme: light;
+}
+.dark {
+  --bg: 240 10% 4.5%;
+  --surface: 240 8% 7%;
+  --raised: 240 7% 10%;
+  --border: 240 6% 15%;
+  --fg: 0 0% 94%;
+  --muted: 240 5% 63%;
+  --subtle: 240 5% 44%;
+  --accent: 239 84% 68%;
+  --accent-fg: 240 10% 6%;
+  --ok: 152 55% 52%;
+  --warn: 38 92% 56%;
+  --bad: 0 80% 66%;
+  color-scheme: dark;
+}
+
+@layer base {
+  * { @apply border-border; }
+  html, body, #root { height: 100%; }
+  body {
+    @apply bg-bg text-fg font-sans antialiased;
+    font-size: 13.5px;
+    line-height: 1.5;
+    font-feature-settings: 'cv11', 'ss01';
+    letter-spacing: -0.003em;
+  }
+  h1, h2, h3, h4 { @apply font-medium tracking-tight; }
+  ::selection { background: hsl(var(--accent) / 0.3); }
+  :focus-visible { outline: 2px solid hsl(var(--accent) / 0.8); outline-offset: 1px; border-radius: 4px; }
+  code, pre, kbd { @apply font-mono; }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-thumb { background: hsl(var(--border)); border-radius: 8px; border: 2px solid hsl(var(--bg)); }
+  ::-webkit-scrollbar-thumb:hover { background: hsl(var(--subtle)); }
+}
+
+@layer components {
+  .hairline { @apply border border-border; }
+  .panel { @apply rounded-lg border border-border bg-surface; }
+  .label { @apply text-[11px] font-medium uppercase tracking-wider text-subtle; }
+  .mono { @apply font-mono text-[12px]; }
+}
+
+/* Syntax tokens */
+.tok-key { color: hsl(var(--accent)); }
+.tok-str { color: hsl(var(--ok)); }
+.tok-num { color: hsl(var(--warn)); }
+.tok-lit { color: hsl(var(--bad)); }
+.tok-com { color: hsl(var(--subtle)); font-style: italic; }
+.tok-kw { color: hsl(var(--accent)); }
+.tok-pun { color: hsl(var(--muted)); }
+
+/* React Flow theme */
+.react-flow { --xy-background-color: transparent; --xy-edge-stroke-default: hsl(var(--subtle)); }
+.react-flow__attribution { display: none; }
+.react-flow__controls { box-shadow: none !important; border: 1px solid hsl(var(--border)); border-radius: 8px; overflow: hidden; }
+.react-flow__controls-button { background: hsl(var(--surface)) !important; border-bottom: 1px solid hsl(var(--border)) !important; fill: hsl(var(--fg)) !important; }
+.react-flow__minimap { background: hsl(var(--surface)) !important; border: 1px solid hsl(var(--border)); border-radius: 8px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
